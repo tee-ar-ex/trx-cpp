@@ -504,9 +504,11 @@ AnyTrxFile AnyTrxFile::load_from_zip(const std::string &filename) {
     const int dtype_size = trx::detail::_sizeof_dtype(ext);
     long long count_elems = (dtype_size > 0) ? (raw_size_bytes / dtype_size) : 0;
 
+    // C++17 lambdas cannot capture structured bindings, so copy ext first.
+    const std::string entry_dtype = ext;
     auto read_entry_to_typed_array = [&](int rows, int cols) -> TypedArray {
       TypedArray arr;
-      arr.dtype = ext;
+      arr.dtype = entry_dtype;
       arr.rows = rows;
       arr.cols = cols;
 
