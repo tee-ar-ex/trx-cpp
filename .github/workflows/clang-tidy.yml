@@ -4,7 +4,9 @@ on: [pull_request]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now Ubuntu 26.04 (resolute), for which
+    # apt.llvm.org publishes no llvm-toolchain-19 repository.
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
 
